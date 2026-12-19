@@ -1,0 +1,47 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter generated files
+.ipynb_checkpoints/
+
+# Private configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Raw and generated datasets
+/data/raw/
+/data/silver/
+/data/gold/
+/data/**/*.csv
+/data/**/*.parquet
+
+# Local SQL Server files
+*.mdf
+*.ndf
+*.ldf
+*.bak
+
+# Generated previews and logs
+/india_map_preview.html
+*.log
+
+# Local IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

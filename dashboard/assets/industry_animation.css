@@ -1,0 +1,137 @@
+/* =========================================================
+   1. INDUSTRY UNIVERSE ANIMATION
+   ========================================================= */
+
+#ind-universe .scatterlayer .trace:first-child .points {
+    animation: industry-halo-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes industry-halo-pulse {
+    0%, 100% {
+        opacity: 0.65;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   2. BUSINESS INTELLIGENCE INSIGHT CARDS
+   ========================================================= */
+
+.industry-page .ind-insight-card {
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease;
+
+    animation: indInsightEnter 300ms ease both;
+}
+
+.industry-page .ind-insight-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(34, 211, 238, 0.10);
+}
+
+@keyframes indInsightEnter {
+    from {
+        opacity: 0.5;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   3. INSIGHT CARD TYPOGRAPHY
+   ========================================================= */
+
+.industry-page .ind-insight-headline {
+    font-size: clamp(1.05rem, 1.4vw, 1.45rem);
+    line-height: 1.25;
+    min-height: 2.5em;
+    overflow-wrap: anywhere;
+}
+
+.industry-page .ind-insight-metric {
+    font-size: clamp(1.5rem, 2vw, 2rem);
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   4. APPROVAL PROGRESS BAR
+   ========================================================= */
+
+.industry-page .ind-approval-progress .progress-bar {
+    background-color: #2DD4BF !important;
+}
+
+
+/* =========================================================
+   5. PROFESSIONAL CSV EXPORT BUTTON
+   ========================================================= */
+
+#ind-performance-table .export {
+    background: #102B3A;
+    color: #22D3EE;
+
+    border: 1px solid #0891B2;
+    border-radius: 7px;
+
+    padding: 8px 14px;
+    margin-bottom: 10px;
+
+    font-size: 0;
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+#ind-performance-table .export::before {
+    content: "\2193  Export CSV";
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#ind-performance-table .export:hover {
+    background: #164456;
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.15);
+}
+
+#ind-performance-table .export:focus-visible {
+    outline: 2px solid #22D3EE;
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   6. ACCESSIBILITY - REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #ind-universe .scatterlayer .trace:first-child .points {
+        animation: none;
+    }
+
+    .industry-page .ind-insight-card {
+        animation: none;
+        transition: none;
+    }
+
+    .industry-page .ind-insight-card:hover {
+        transform: none;
+    }
+
+    #ind-performance-table .export {
+        transition: none;
+    }
+}

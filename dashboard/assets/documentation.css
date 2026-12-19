@@ -1,0 +1,82 @@
+/* Scoped documentation styles: no changes to existing analytical pages. */
+.documentation-page{display:grid;gap:18px;min-width:0;line-height:1.7;color:#cbd5e1;animation:enterPanel .4s ease both}
+.documentation-page .doc-hero{padding:clamp(20px,4vw,44px);background:radial-gradient(ellipse at top right,rgba(34,211,238,.13),transparent 55%),linear-gradient(135deg,#18283f,#0d1727)}
+.documentation-page .doc-eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:700;color:var(--cyan,#22d3ee)}
+.documentation-page .doc-hero h2{font-size:clamp(25px,3vw,42px);line-height:1.2;color:#f1f5f9;margin:12px 0 16px;max-width:850px}
+.documentation-page p{font-size:14px;line-height:1.8;margin:0 0 12px;color:#cbd5e1;max-width:100ch}
+.documentation-page small{display:block;color:#a5b4c8;font-size:12px;line-height:1.6}
+.documentation-page .doc-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:20px 0}
+.documentation-page .doc-metric{padding:16px;border:1px solid #30465b;border-radius:12px;background:#101d30;display:flex;flex-direction:column;gap:5px}
+.documentation-page .doc-metric strong{font-size:clamp(22px,2.5vw,32px);color:var(--cyan,#22d3ee);line-height:1.2;font-variant-numeric:tabular-nums}
+.documentation-page .doc-metric span{font-size:12px;color:#a5b4c8}
+.documentation-page .doc-nav,.documentation-page .doc-section{padding:clamp(16px,2.5vw,28px)}
+.documentation-page .doc-links,.documentation-page .doc-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.documentation-page .doc-links a,.documentation-page .doc-tags span,.documentation-page .doc-top-link{border:1px solid #30465b;background:#142337;border-radius:8px;padding:7px 12px;color:#cbd5e1;text-decoration:none;font-size:12px}
+.documentation-page a:hover,.documentation-page a:focus-visible{color:#67e8f9;border-color:#22d3ee;outline-offset:3px}
+.documentation-page .doc-section{scroll-margin-top:20px}
+.documentation-page .doc-section-heading{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.documentation-page .doc-section-heading h2{font-size:clamp(19px,2vw,25px);margin:0;color:#f1f5f9}
+.documentation-page .doc-number{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:8px;background:#123648;color:#67e8f9;font-weight:700;font-size:12px}
+.documentation-page .doc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.documentation-page .doc-card{padding:18px;border:1px solid #293e54;background:rgba(11,22,38,.65);border-radius:12px;min-width:0}
+.documentation-page .doc-card h3{font-size:16px;color:#f1f5f9;margin:8px 0}
+.documentation-page .doc-card p{font-size:13px;margin:0}
+.documentation-page .doc-icon{color:#22d3ee;font-size:20px}
+.documentation-page .doc-flow{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.documentation-page .doc-flow li{display:flex;align-items:flex-start;gap:10px;padding:16px;border:1px solid #30556b;border-radius:10px;background:#112337}
+.documentation-page .doc-flow strong{color:#e2e8f0;display:block;font-size:14px}
+.documentation-page .doc-table-wrap{overflow-x:auto;margin:16px 0}
+.documentation-page .doc-table{width:100%;border-collapse:collapse;font-size:13px;color:#cbd5e1}
+.documentation-page .doc-table th,.documentation-page .doc-table td{text-align:left;padding:12px;border-bottom:1px solid #293e54;vertical-align:top;overflow-wrap:anywhere}
+.documentation-page .doc-table th{color:#67e8f9;background:#102337;font-weight:600}
+.documentation-page .doc-table tbody tr:nth-child(even){background:rgba(148,163,184,.04)}
+.documentation-page .doc-top-link{justify-self:end}
+@media(max-width:900px){.documentation-page .doc-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.documentation-page .doc-grid,.documentation-page .doc-flow{grid-template-columns:1fr}.documentation-page .doc-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.documentation-page .doc-metric{padding:12px}.documentation-page .doc-table{min-width:420px}}
+@media(prefers-reduced-motion:reduce){.documentation-page{animation:none}}
+/* Documentation-only refinement */
+.documentation-page{animation:none}
+.documentation-page .doc-nav{position:sticky;top:8px;z-index:5;padding:12px 16px;background:#101d30;box-shadow:0 8px 20px #080d1b80}
+.documentation-page .doc-links{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-top:6px}
+.documentation-page .doc-links a{white-space:nowrap;flex-shrink:0}
+.documentation-page .doc-section{scroll-margin-top:115px}
+.documentation-page .doc-section:target{border-color:#22d3ee}
+.documentation-page .doc-top-link{position:sticky;bottom:16px;z-index:4;box-shadow:0 4px 16px #0005}
+.documentation-page .doc-architecture{max-width:760px;margin:24px auto;text-align:center}
+.documentation-page .doc-node{padding:16px;border:1px solid #475569;border-radius:10px;background:#142337;min-width:0}
+.documentation-page .doc-node strong{display:block;color:#f1f5f9;font-size:16px}
+.documentation-page .doc-node-python{border-color:#22d3ee;background:#102c3b}
+.documentation-page .doc-node-bronze{border-color:#c58d63;background:#30251f}
+.documentation-page .doc-node-silver{border-color:#94a3b8}
+.documentation-page .doc-node-gold{border-color:#fbbf24;background:#302b1c}
+.documentation-page .doc-node-access{border-color:#a78bfa;background:#251e3d}
+.documentation-page .doc-node-app{border-color:#2dd4bf;background:#103337}
+.documentation-page .doc-arrow{font-size:24px;color:#7893aa;line-height:1.4}
+.documentation-page .doc-db{border:1px dashed #64748b;border-radius:12px;padding:16px}
+.documentation-page .doc-branch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.documentation-page .doc-silver-arrow{font-size:12px;text-align:right;padding:8px 12%}
+.documentation-page .doc-timeline{border-left:2px solid #27556a;margin:20px 0 8px 14px;padding-left:26px;display:grid;gap:14px;counter-reset:journey}
+.documentation-page .doc-timeline .doc-card{position:relative;counter-increment:journey}
+.documentation-page .doc-timeline .doc-card:before{content:counter(journey);position:absolute;left:-41px;top:18px;width:28px;height:28px;border:1px solid #22d3ee;border-radius:50%;background:#102337;color:#67e8f9;text-align:center;line-height:26px;font-weight:700}
+.documentation-page .doc-bar-row{margin:14px 0}
+.documentation-page .doc-bar-label{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:6px}
+.documentation-page .doc-bar-track{height:12px;background:#24364a;border-radius:4px;overflow:hidden}
+.documentation-page .doc-bar-fill{height:100%;background:#2dd4bf;border-radius:4px}
+.documentation-page .doc-bar-fill.before{background:#fbbf24}
+.documentation-page .doc-speed{display:block;color:#2dd4bf;font-size:22px;margin:16px 0 6px}
+.documentation-page .doc-section-challenges .doc-card{border-left:3px solid #fbbf24}
+.documentation-page .doc-section-challenges .doc-icon{color:#fbbf24}
+.documentation-page .doc-section-findings .doc-card{border-left:3px solid #2dd4bf}
+.documentation-page .doc-tags{margin-bottom:14px}
+@media(max-width:600px){.documentation-page .doc-branch{gap:6px}.documentation-page .doc-db{padding:8px}.documentation-page .doc-node{padding:10px}.documentation-page .doc-node strong{font-size:13px}}
+
+/* Final width containment: keep navigation scrolling inside its own panel. */
+.documentation-page{width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,1fr);box-sizing:border-box}
+.documentation-page > *{min-width:0;max-width:100%;box-sizing:border-box}
+.documentation-page .doc-nav{min-width:0;width:100%;max-width:100%}
+.documentation-page .doc-links{min-width:0;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;box-sizing:border-box}
+.documentation-page .doc-metrics,.documentation-page .doc-grid,.documentation-page .doc-table-wrap,.documentation-page .doc-timeline{min-width:0;max-width:100%}
+.documentation-page .doc-metric{min-width:0;overflow-wrap:anywhere}
+.documentation-page .doc-hero .doc-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.documentation-page .doc-hero .doc-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.documentation-page .doc-hero .doc-metrics{grid-template-columns:minmax(0,1fr)}}
