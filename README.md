@@ -20,6 +20,78 @@ Built by **Siva Ranjan Dindugala** using Python, SQL Server, Pandas, SQLAlchemy,
 
 The figures describe **recognition records and status in the source snapshot**, not necessarily unique operating or successful businesses. FY 2026-27 is an incomplete reporting period.
 
+## Dashboard showcase
+
+An interactive analytics platform exploring 250,033 validated
+startup recognition records across India.
+
+### Executive Overview
+
+National recognition KPIs, ecosystem growth trends and global filters.
+
+![Executive Overview](docs/screenshots/executive-overview.png)
+
+### Geographical Analysis
+
+Interactive state-level mapping, regional concentration
+and national benchmark comparisons.
+
+![Geographical Analysis](docs/screenshots/geographical-analysis.png)
+
+### Industry & Sector Analysis
+
+Interactive Industry Universe visualization, sector distribution
+and industry-level recognition performance.
+
+![Industry and Sector Analysis](docs/screenshots/industry-sector.png)
+
+<details>
+<summary><strong>Geographical KPI Overview</strong></summary>
+
+![Geographical Overview](docs/screenshots/geographical-overview.png)
+
+</details>
+
+<details>
+<summary><strong>Startup Lifecycle</strong></summary>
+
+Explore startup maturity, completed age, development stages
+and recognition timing.
+
+![Startup Lifecycle](docs/screenshots/startup-lifecycle.png)
+
+</details>
+
+<details>
+<summary><strong>Recognition Status Analysis</strong></summary>
+
+Explore approval, cancellation, expiry patterns
+and non-approval diagnostics.
+
+![Recognition Status](docs/screenshots/recognition-status.png)
+
+</details>
+
+<details>
+<summary><strong>Growth & Trends</strong></summary>
+
+Analyse annual recognition growth, YoY changes and CAGR
+using completed financial-year cohorts.
+
+![Growth and Trends](docs/screenshots/growth-trends.png)
+
+</details>
+
+<details>
+<summary><strong>Project Documentation</strong></summary>
+
+Explore the architecture, implementation journey,
+data engineering methodology and performance optimization.
+
+![Project Documentation](docs/screenshots/project-documentation.png)
+
+</details>
+
 ## Business questions
 
 - How is startup recognition distributed geographically and by industry?
@@ -99,6 +171,7 @@ notebooks/                              Data exploration, cleaning, features, SQ
 sql/database_schema_export.sql          SQL Server object definitions
 data/README.md                          Dataset source and local directory instructions
 docs/SETUP.md                           Clean-install and verification guide
+docs/screenshots/                       Dashboard visual previews
 load_data.py                            Validated initial Bronze/Silver CSV loader
 refresh_gold.py                         Transactional Gold refresh pipeline
 prepare_map_asset.py                    Optimized GeoJSON generation
@@ -139,3 +212,7 @@ Different dataset snapshots, revised source schemas and production hosting would
 
 **Author:** Siva Ranjan Dindugala · Senior Data Analyst  
 Portfolio project showcasing data preparation, SQL modeling, transactional data quality, analytical visualization and performance engineering.
+
+
+
+**Professional Portfolio:** [Siva Ranjan Dindugala](https://professional-portfolio-hphr.onrender.com/)
