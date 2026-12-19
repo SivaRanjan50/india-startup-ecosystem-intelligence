@@ -36,7 +36,9 @@ app = Dash(
 # =========================================================
 
 server = app.server
-
+@server.get("/healthz")
+def health_check():
+    return {"status": "ok"}, 200
 
 # =========================================================
 # 3. SERVER REQUEST PERFORMANCE PROFILING

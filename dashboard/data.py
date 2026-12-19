@@ -1,68 +1,22 @@
 from time import perf_counter
 
 import pandas as pd
-import os
-
-from sqlalchemy import create_engine
-from sqlalchemy.engine import URL
 
 from functools import lru_cache
 from copy import deepcopy
 
-
-# =========================================================
-# 1. DATABASE CONFIGURATION
-# =========================================================
-
-DB_DRIVER = os.getenv(
-    "STARTUP_DB_DRIVER",
-    "ODBC Driver 17 for SQL Server"
-)
-
-DB_SERVER = os.getenv(
-    "STARTUP_DB_SERVER",
-    r".\SQLEXPRESS"
-)
-
-DB_NAME = os.getenv(
-    "STARTUP_DB_NAME",
-    "StartupEcoSystemDB"
-)
-
-CONN_STR = (
-    f"DRIVER={{{DB_DRIVER}}};"
-    f"SERVER={DB_SERVER};"
-    f"DATABASE={DB_NAME};"
-    "Trusted_Connection=yes;"
-)
-
-CONNECTION_URL = URL.create(
-    "mssql+pyodbc",
-    query={"odbc_connect": CONN_STR}
-)
-
-# =========================================================
-# 2. CONNECTION POOL
-# =========================================================
-
-engine = create_engine(
+from database_backend import (
+    DB_BACKEND,
+    DB_DRIVER,
+    DB_SERVER,
+    DB_NAME,
+    CONN_STR,
     CONNECTION_URL,
-    pool_size=5,
-    max_overflow=5,
-    pool_timeout=30,
-    pool_recycle=1800,
-    pool_pre_ping=True
+    engine,
+    get_connection,
+    read_query,
+    warm_up_connection
 )
-
-
-def get_connection():
-    return engine.connect()
-
-
-def warm_up_connection():
-
-    with get_connection() as conn:
-        conn.exec_driver_sql("SELECT 1").scalar()
 
 
 # =========================================================
@@ -90,7 +44,7 @@ def load_data(query, params=None):
 
     with get_connection() as conn:
 
-        return pd.read_sql_query(
+        return read_query(
             query,
             conn,
             params=tuple(params or [])
@@ -334,6 +288,11 @@ def _get_cached_dashboard_data(
             "expired_startups",
             "approval_percentage"
         ]
+    ].reset_index(drop=True)
+
+    # Standardize empty-cohort behavior across backends.
+    overview_df = overview_df.loc[
+        overview_df["total_startups"] > 0
     ].reset_index(drop=True)
 
 
@@ -651,8 +610,10 @@ def _get_cached_geography_data(
     # 2. CITY PERFORMANCE
     # -----------------------------------------------------
 
+    city_top = "TOP (20)" if DB_BACKEND == "sqlserver" else ""
+    city_limit = "LIMIT 20" if DB_BACKEND == "duckdb" else ""
     city_query = f"""
-        SELECT TOP (20)
+        SELECT {city_top}
             state, city,
             SUM(total_startups) AS total_startups,
             SUM(CASE WHEN recognition_status = 'APPROVE'
@@ -663,7 +624,8 @@ def _get_cached_geography_data(
         FROM gold.agg_geography_city_dynamic
         {where_clause}
         GROUP BY state, city
-        ORDER BY total_startups DESC, state, city;
+        ORDER BY total_startups DESC, state, city
+        {city_limit};
     """
 
     cities_df = load_data(city_query, params)
@@ -938,7 +900,7 @@ def _get_cached_lifecycle_data(financial_year, state, industry, status, dataset_
     with get_connection() as conn:
         print(f"[LIFECYCLE DATA] connection={(perf_counter()-tick)*1000:.2f} ms")
         tick = perf_counter()
-        detail = pd.read_sql_query(query, conn, params=tuple(params))
+        detail = read_query(query, conn, params=tuple(params))
         print(f"[LIFECYCLE DATA] query_and_fetch={(perf_counter()-tick)*1000:.2f} ms | rows={len(detail)}")
         tick = perf_counter()
     print(f"[LIFECYCLE DATA] connection_release={(perf_counter()-tick)*1000:.2f} ms")
@@ -1082,7 +1044,7 @@ def _get_cached_recognition_data(financial_year, state, industry, status, datase
         with get_connection() as conn:
             log(label + ".connection", tick)
             tick = perf_counter()
-            frame = pd.read_sql_query(query, conn, params=tuple(params))
+            frame = read_query(query, conn, params=tuple(params))
             log(label + ".query_and_fetch", tick, f" | rows={len(frame)}")
             tick = perf_counter()
         log(label + ".connection_release", tick)
@@ -1194,11 +1156,11 @@ def _get_cached_growth_trends_data(financial_year, state, industry, status, data
     with get_connection() as conn:
         log('connection', tick)
         query_started = perf_counter()
-        annual_raw = pd.read_sql_query(annual_query, conn, params=tuple(params + years))
+        annual_raw = read_query(annual_query, conn, params=tuple(params + years))
         log('annual_query_and_fetch', query_started, f' | rows={len(annual_raw)}')
         tick = perf_counter()
         if previous_year is not None:
-            raw = pd.read_sql_query(cohort_query, conn, params=tuple(params + [previous_year, comparison_year]))
+            raw = read_query(cohort_query, conn, params=tuple(params + [previous_year, comparison_year]))
         else:
             raw = pd.DataFrame(columns=[year_col, 'state', 'industry', 'total_startups'])
         log('cohort_query_and_fetch', tick, f' | rows={len(raw)}')

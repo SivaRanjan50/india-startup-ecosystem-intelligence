@@ -158,26 +158,33 @@ def create_sidebar():
 
                     html.Hr(),
 
-                    html.Div(
-                        [
-                            html.I(
-                                className="bi bi-database me-2"
-                            ),
+                    # html.Div(
+                    #     [
+                    #         html.I(
+                    #             className="bi bi-database me-2"
+                    #         ),
 
-                            html.Span("SQL Server")
-                        ],
+                    #         html.Span("SQL Server")
+                    #     ],
 
-                        className="database-status"
-                    ),
+                    #     className="database-status"
+                    # ),
 
                     html.P(
                         "DPIIT Recognition Dataset",
-                        className="text-secondary small mt-2"
+                        className="small mt-2 mb-1",
+                        style={
+                            "color": "#2DD4BF",
+                            "fontWeight": "500"
+                        }
                     ),
 
                     html.P(
                         "Analytics Platform | 2026",
-                        className="text-secondary small"
+                        className="small mb-0",
+                        style={
+                            "color": "#94A3B8"
+                        }
                     )
                 ]
             )
