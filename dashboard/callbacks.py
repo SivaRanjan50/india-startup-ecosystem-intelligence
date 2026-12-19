@@ -110,10 +110,10 @@ PAGE_DETAILS = {
         "End-to-end technical implementation and project methodology."
     ),
 
-    "portfolio": (
-        "Professional Portfolio",
-        "Professional experience, technical expertise and featured projects."
-    )
+    # "portfolio": (
+    #     "Professional Portfolio",
+    #     "Professional experience, technical expertise and featured projects."
+    # )
 }
 
 PAGE_BREADCRUMBS = {
@@ -139,8 +139,8 @@ PAGE_BREADCRUMBS = {
     "documentation":
         "PROJECT RESOURCES / DOCUMENTATION",
 
-    "portfolio":
-        "PROFESSIONAL PROFILE / PORTFOLIO"
+    # "portfolio":
+    #     "PROFESSIONAL PROFILE / PORTFOLIO"
 }
 
 # =========================================================
@@ -606,7 +606,7 @@ def create_placeholder_page(page):
         "risk": "bi-shield-check",
         "trends": "bi-graph-up-arrow",
         "documentation": "bi-journal-code",
-        "portfolio": "bi-person-vcard"
+        # "portfolio": "bi-person-vcard"
     }
 
     return dbc.Card(
@@ -955,7 +955,7 @@ def register_callbacks(app):
             const breadcrumbs = __PAGE_BREADCRUMBS__;
             const page = Object.prototype.hasOwnProperty.call(details, activePage)
                 ? activePage : "overview";
-            const hide = page === "documentation" || page === "portfolio";
+            const hide = page === "documentation";
             return [details[page][0], details[page][1], breadcrumbs[page],
                     hide ? {display: "none"} : {}];
         }
@@ -1097,7 +1097,7 @@ def register_callbacks(app):
         geo_map_mode="total_startups"
     ):
 
-        active_page = active_page or "overview"
+        active_page = active_page if active_page in PAGE_IDS else "overview"
         local_ids = {"ind-selection", "ind-universe", "ind-matrix", "ind-table-mode", "ind-sector-mode"}
         life_ids = {"life-matrix-mode", "life-table-mode"}
         if ctx.triggered_id in life_ids and (active_page != "lifecycle" or lifecycle_root != "lifecycle-page-root"):

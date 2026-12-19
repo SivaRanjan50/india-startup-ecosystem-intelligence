@@ -22,16 +22,9 @@ PROJECT_PAGES = [
     ("Project Documentation", "documentation", "bi-journal-code")
 ]
 
-PORTFOLIO_PAGES = [
-    ("Portfolio", "portfolio", "bi-person-vcard")
-]
+PORTFOLIO_URL = "https://professional-portfolio-hphr.onrender.com/"
 
-ALL_PAGES = (
-    ANALYTICS_PAGES
-    + PROJECT_PAGES
-    + PORTFOLIO_PAGES
-)
-
+ALL_PAGES = ANALYTICS_PAGES + PROJECT_PAGES
 
 # =========================================================
 # REUSABLE NAVIGATION COMPONENT
@@ -131,8 +124,31 @@ def create_sidebar():
                 "PROFESSIONAL PROFILE",
                 className="sidebar-label"
             ),
-
-            create_navigation(PORTFOLIO_PAGES),
+            # --------------------------------------------------
+            dbc.Nav(
+                [
+                    html.A(
+                        [
+                            html.I(
+                                className="bi bi-person-vcard me-3"
+                            ),
+                            html.Span("Portfolio"),
+                            html.I(
+                                className="bi bi-box-arrow-up-right ms-auto"
+                            )
+                        ],
+                        id="portfolio-external-link",
+                        href=PORTFOLIO_URL,
+                        target="_blank",
+                        rel="noopener noreferrer",
+                        title="Open professional portfolio in a new tab",
+                        className="nav-link sidebar-nav-link"
+                    )
+                ],
+                vertical=True,
+                pills=True,
+                className="sidebar-navigation"
+            ),
 
             # Sidebar footer
             html.Div(
