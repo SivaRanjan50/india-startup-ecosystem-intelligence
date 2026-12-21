@@ -215,4 +215,4 @@ Portfolio project showcasing data preparation, SQL modeling, transactional data 
 
 
 
-**Professional Portfolio:** [Siva Ranjan Dindugala](https://professional-portfolio-hphr.onrender.com/)
+**Professional Portfolio:** [Siva Ranjan Dindugala](https://siva-ranjan-portfolio.onrender.com/)

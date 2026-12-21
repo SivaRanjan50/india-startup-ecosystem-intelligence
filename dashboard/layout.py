@@ -22,7 +22,7 @@ PROJECT_PAGES = [
     ("Project Documentation", "documentation", "bi-journal-code")
 ]
 
-PORTFOLIO_URL = "https://professional-portfolio-hphr.onrender.com/"
+PORTFOLIO_URL = "https://siva-ranjan-portfolio.onrender.com/"
 
 ALL_PAGES = ANALYTICS_PAGES + PROJECT_PAGES
 
